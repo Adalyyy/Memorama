@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memorama de Redes</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Memorama dispositivos de red</h1>
+    <button class="btn btn-outline-success" onclick="iniciarJuego(17)">Reiniciar</button>
+  </header>
+
+  <main id="tablero" class="tablero"></main>
+  <div id="infoModal" class="mi-modal">
+    <div class="mi-modal-contenido">
+      <h2 id="modal-titulo"></h2>
+      <p><strong>Capa OSI:</strong> <span id="modal-capa"></span></p>
+      <p id="modal-desc"></p>
+      <button onclick="cerrarModal()">Continuar</button>
+    </div>
+  </div>
+  <script src="js/main.js"></script>
+  <script src="js/validaciones.js"></script>
+
+
+</body>
+</html>
+
+

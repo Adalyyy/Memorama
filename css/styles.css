@@ -1,0 +1,132 @@
+body {
+  background: url('../img/fondo.png') no-repeat center center/cover;
+  min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  color: #fff;
+}
+
+header {
+  text-align: center;
+  padding: 20px;
+}
+
+.tablero {
+  display: grid;
+  grid-template-columns: repeat(6, 90px);
+  justify-content: center;
+  gap: 12px;
+
+  margin: 30px auto;
+  padding: 20px;
+
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+}
+
+.tarjeta {
+  width: 90px;
+  height: 90px;
+  cursor: pointer;
+  perspective: 1000px;
+}
+
+.tarjeta-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+  border-radius: 10px;
+}
+
+.tarjeta.volteada .tarjeta-inner,
+.tarjeta.encontrada .tarjeta-inner {
+  transform: rotateY(180deg);
+}
+
+.tarjeta-cara,
+.tarjeta-dorso {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backface-visibility: hidden;
+}
+
+.tarjeta-dorso {
+  background: linear-gradient(135deg, #2c2c2c, #444);
+  font-size: 2em;
+  color: white;
+}
+
+.tarjeta-cara {
+  background: #fff;
+  transform: rotateY(180deg);
+  padding: 5px;
+}
+
+/* IMAGEN */
+.tarjeta-cara img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tarjeta:hover {
+  transform: scale(1.05);
+}
+
+.tarjeta.encontrada .tarjeta-cara {
+  border: 3px solid #00ffcc;
+  box-shadow: 0 0 10px #00ffcc;
+}
+
+
+.mi-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.mi-modal-contenido {
+  background: white;
+  color: black;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  width: 300px;
+  animation: aparecer 0.3s ease;
+}
+
+.mi-modal button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  border: none;
+  background: #007bff;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+@keyframes aparecer {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
